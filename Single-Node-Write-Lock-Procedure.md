@@ -12,9 +12,11 @@ This page describes the procedure to lock and unlock a lockpoint by a read lock 
 
 `lock_id` : unique id of lock
 
+`first_attempt` : boolean true if this is first locking attempt, false otherwise
+
 ## Locking Process
 ````python
-if(is_fair):
+if(!first_attempt and is_fair):
   wait_len = llen("lockwait." + lockpoint)
   if(wait_len != 0):
     rpush("lockwait." + lockpoint, (client_id + "." + lock_id))
@@ -46,10 +48,10 @@ if(is_fair): # fair
     lock = retrieveLockFromString(element) # Get lock from lock_id
     if(lock == null): # Lock may be timed out
       continue
-    lock.lock() # Attempt to lock
+    lock.lock(true) # Attempt to lock
 else: # unfair
   lock = getRandomLock() # Unspecified behavior on ordering of locks - can be random
-  lock.lock() # Attempt to lock
+  lock.lock(true) # Attempt to lock
 ````
 
 ## Unlocking Process
