@@ -16,7 +16,7 @@ This page describes the procedure to lock and unlock a lockpoint by a read lock 
 
 ## Locking Process
 ````python
-if(!first_attempt and is_fair):
+if((not first_attempt) and is_fair):
   wait_len = llen("lockwait." + lockpoint)
   if(wait_len != 0):
     rpush("lockwait." + lockpoint, (client_id + "." + lock_id))
